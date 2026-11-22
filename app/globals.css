@@ -1,26 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --blue: #0750b7;
+  --orange: #ff914d;
+  --ink: #111;
+  --background: #fff;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground: var(--ink);
+  /* --font-sans: Montserrat, sans-serif; */
+  /* --font-mono: "Courier New", monospace; */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
-  color: var(--foreground);
+  color: var(--ink);
+  font-family: "Roboto Mono", monospace;
+}
+
+.landing-page {
+  min-height: 100svh;
+  padding: clamp(24px, 4.3vw, 64px) clamp(20px, 4.4vw, 64px) 48px;
+}
+
+.site-nav {
+  position: sticky;
+  top: clamp(12px, 2vw, 24px);
+  z-index: 10;
+  display: flex;
+  min-height: 90px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 0 clamp(24px, 3vw, 42px);
+  border: 2px solid #777;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 16px 19px rgb(0 0 0 / 18%);
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(14px, 1.55vw, 22px);
+}
+
+.site-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav__brand {
+  white-space: nowrap;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+  text-transform: lowercase;
+}
+
+.site-nav__links a:hover,
+.site-nav__links a:focus-visible {
+  color: var(--blue);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: min(690px, calc(100svh - 175px));
+  overflow-x: clip;
+  place-items: center;
+  isolation: isolate;
+}
+
+.hero__copy {
+  z-index: 1;
+  width: min(68%, 900px);
+  padding-top: 26px;
+  text-align: center;
+}
+
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(76px, 10.9vw, 154px);
+  font-weight: 750;
+  letter-spacing: 0.012em;
+  line-height: 0.82;
+}
+
+.hero h1 span:last-child {
+  white-space: nowrap;
+}
+
+.hero__details {
+  margin: 27px 0 26px;
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(14px, 1.55vw, 22px);
+  letter-spacing: 0.01em;
+}
+
+.hero__register {
+  display: inline-flex;
+  min-width: 234px;
+  min-height: 72px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 48px;
+  background: var(--orange);
+  color: #111;
+  font-size: 23px;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.hero__register:hover {
+  transform: translateY(-2px);
+  background: #ff8133;
+}
+
+.hero__register:focus-visible,
+.site-nav a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+
+.hero__art {
+  position: absolute;
+  z-index: 0;
+  width: min(30vw, 420px);
+  height: auto;
+  object-fit: contain;
+}
+
+.hero__art--arduino {
+  top: 35%;
+  left: -1.2%;
+}
+
+.hero__art--breadboard {
+  top: 35%;
+  right: -1.4%;
+}
+
+.content-section {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: clamp(72px, 10vw, 132px) 0;
+}
+
+.section-title {
+  margin: 0;
+  color: var(--blue);
+  font-family: "Roboto Mono", monospace;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.about__intro {
+  max-width: 1000px;
+  margin: 26px 0 48px;
   font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+}
+
+.about__cards {
+  display: grid;
+  max-width: 720px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px;
+  margin: 0 auto;
+}
+
+.about-card {
+  display: flex;
+  min-height: 258px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 43px 22px 20px;
+  border: 1.5px solid #111;
+  color: #302448;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.about-card h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.about-card p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.about-card__action {
+  display: inline-flex;
+  min-width: 169px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  border: 0;
+  background: var(--orange);
+  color: #111;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+}
+
+.tracks {
+  min-height: 360px;
+}
+
+.faq__list {
+  display: grid;
+  gap: 22px;
+  margin-top: 54px;
+}
+
+.faq__item {
+  border: 1.5px solid #111;
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 7px 23px;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::marker {
+  content: "";
+  font-size: 0;
+}
+
+.faq__item[open] .faq__chevron {
+  transform: rotate(90deg);
+}
+
+.faq__item p {
+  margin: 0;
+  padding: 0 24px 22px 77px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.faq__chevron {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+  transition: transform 160ms ease;
+}
+
+.faq__chevron::after {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  width: 11px;
+  height: 11px;
+  border-top: 1.5px solid #111;
+  border-right: 1.5px solid #111;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.sponsors__logos {
+  display: grid;
+  max-width: 850px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(48px, 8vw, 110px);
+  margin: 100px auto 40px;
+}
+
+.sponsors__logos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-footer {
+  display: flex;
+  width: min(100%, 1200px);
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 0;
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: "Roboto Mono", monospace;
+  font-size: 14px;
+}
+
+@media (min-width: 1500px) {
+  .hero__art--arduino {
+    left: 1%;
+  }
+
+  .hero__art--breadboard {
+    right: 1%;
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-page {
+    padding: 20px 16px 32px;
+  }
+
+  .site-nav {
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 15px;
+  }
+
+  .site-nav__brand {
+    font-size: 13px;
+  }
+
+  .site-nav__links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: calc(100svh - 140px);
+    align-content: center;
+    row-gap: 0;
+  }
+
+  .hero__copy {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 12vw, 90px);
+    line-height: 0.9;
+  }
+
+  .hero__details {
+    margin: 20px 0;
+    font-size: clamp(12px, 3vw, 16px);
+  }
+
+  .hero__register {
+    min-width: 190px;
+    min-height: 58px;
+    font-size: 19px;
+  }
+
+  .hero__art {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: min(43vw, 230px);
+    margin-top: 8px;
+  }
+
+  .hero__art--arduino {
+    position: absolute;
+    top: 4%;
+    left: -12%;
+    width: 38vw;
+    opacity: 0.9;
+  }
+
+  .hero__art--breadboard {
+    position: absolute;
+    right: -15%;
+    bottom: 3%;
+    width: 42vw;
+    opacity: 0.9;
+  }
+
+  .content-section {
+    padding: 72px 8px;
+  }
+
+  .about__cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-card {
+    min-height: 220px;
+    padding: 28px 20px 18px;
+  }
+
+  .faq__list {
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .faq__item summary {
+    gap: 12px;
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+
+  .faq__item p {
+    padding: 0 16px 18px 62px;
+    font-size: 15px;
+  }
+
+  .sponsors__logos {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 64px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-nav__brand {
+    white-space: normal;
+  }
+
+  .hero h1 {
+    font-size: 14vw;
+  }
 }
