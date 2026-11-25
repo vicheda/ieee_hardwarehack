@@ -5,6 +5,7 @@ import AboutPage from "./AboutPage";
 import Faq from "./Faq";
 import NavBar from "./NavBar";
 import Sponsor from "./Sponsor";
+import Timeline from "./Timeline";
 import Tracks from "./Tracks";
 
 export default function HomePage() {
@@ -26,7 +27,7 @@ export default function HomePage() {
           <p className="hero__details">
             jan 16–17&nbsp; | &nbsp;on-campus&nbsp; | &nbsp;venue TBD
           </p>
-          <a className="hero__register" href="#register">
+          <a className="hero__register" href="https://forms.gle/KqjNhiw2D6eAairu8" target="_blank">
             Register
           </a>
         </div>
@@ -39,6 +40,7 @@ export default function HomePage() {
       </section>
       <AboutPage />
       <Tracks />
+      <Timeline />
       <Faq />
       <Sponsor />
       <footer className="site-footer">

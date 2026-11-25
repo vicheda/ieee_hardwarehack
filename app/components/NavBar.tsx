@@ -3,6 +3,7 @@ const links = [
   { href: "#tracks", text: "tracks" },
   { href: "#timeline", text: "timeline" },
   { href: "#faq", text: "faq" },
+  { href: "#sponsors", text: "sponsors" },
 ];
 
 export default function NavBar() {
