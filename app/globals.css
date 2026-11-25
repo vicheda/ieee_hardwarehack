@@ -39,20 +39,8 @@ body * {
 }
 
 .landing-page {
-  position: relative;
-  isolation: isolate;
   min-height: 100svh;
   padding: clamp(24px, 4.3vw, 64px) clamp(20px, 4.4vw, 64px) 48px;
-}
-
-.landing-page::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background: url("./assets/binary_background.png") center / cover no-repeat;
-  content: "";
-  opacity: 0.1;
-  pointer-events: none;
 }
 
 .site-nav {
@@ -100,6 +88,12 @@ body * {
   overflow-x: clip;
   place-items: center;
   isolation: isolate;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 90%), rgb(255 255 255 / 90%)),
+    url("./assets/binary_background.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .hero__copy {
