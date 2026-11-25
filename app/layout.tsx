@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HardwareHack ’27 | IEEE at Northwestern",
-  description: "A two-day, on-campus hardware hackathon at Northwestern University, January 16–17, 2027.",
+  title: "nuieee hardwarehack",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
