@@ -38,9 +38,9 @@ export const timeline = [
   {
     day: "Sun, Jan 17",
     events: [
-      { time: "9:00 AM", activity: "Coffee & Bagels" },
-      { time: "9:30 AM", activity: "Welcome to judges" },
-      { time: "10:00 AM", activity: "Demo expo & judging" },// (each team gets 8 minutes for presentation & feedback, 2 minutes transition)
+      { time: "8:30 AM", activity: "Coffee & Bagels" },
+      { time: "9:00 AM", activity: "Welcome judges" },
+      { time: "9:30 AM", activity: "Demo expo & judging" },// (each team gets 8 minutes for presentation & feedback, 2 minutes transition)
       { time: "", activity: "Award & Closing" },
     ],
   },
